@@ -1,0 +1,166 @@
+@use "@/styles/tokens" as *;
+
+.hero {
+  position: relative;
+  padding: $space-3xl $space-lg $space-2xl;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      120% 80% at 0% 0%,
+      rgba(30, 77, 69, 0.14) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 100% 0%,
+      rgba(154, 107, 58, 0.12) 0%,
+      transparent 50%
+    ),
+    var(--color-bg);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: $space-2xl;
+  align-items: start;
+  max-width: var(--max-width);
+  margin: 0 auto;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+  }
+}
+
+.copy {
+  width: 100%;
+  max-width: min(100%, var(--content-prose-width));
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 $space-md;
+}
+
+.title {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  margin: 0 0 $space-lg;
+  color: var(--color-text);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0 0 $space-xl;
+  font-size: clamp(1rem, 1.35vw, 1.08rem);
+  color: var(--color-text-muted);
+  line-height: 1.68;
+  hyphens: auto;
+}
+
+.stepsTitle {
+  margin: 0 0 $space-sm;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+  margin-bottom: $space-lg;
+}
+
+.meta {
+  display: grid;
+  gap: $space-sm;
+  margin: 0 0 $space-md;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+
+  li {
+    position: relative;
+    padding-left: 1.35rem;
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-bronze);
+    }
+  }
+}
+
+.note {
+  margin: $space-md 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.visual {
+  position: relative;
+  min-height: min(280px, 40vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: $space-sm;
+
+  @media (max-width: 900px) {
+    min-height: 0;
+    padding-top: 0;
+  }
+}
+
+.card {
+  width: min(100%, 360px);
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+  box-shadow: $shadow-md;
+  border: 1px solid var(--color-border);
+  background-image: linear-gradient(
+    145deg,
+    var(--color-surface) 0%,
+    var(--color-bg-elevated) 100%
+  );
+}
+
+.cardLabel {
+  margin: 0 0 $space-xs;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.cardPhone {
+  margin: 0 0 $space-sm;
+  font-family: $font-heading;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  color: var(--color-accent);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cardHint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}

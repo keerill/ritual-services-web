@@ -1,0 +1,37 @@
+// Дизайн-токены: импортируйте в *.module.scss через @use '@/styles/tokens' as *;
+
+$font-heading: var(--font-heading), "Times New Roman", serif;
+$font-body: var(--font-body), system-ui, sans-serif;
+
+$color-bg: #f4f1eb;
+$color-bg-elevated: #fffcf7;
+$color-surface: #ffffff;
+$color-text: #1c1b19;
+$color-text-muted: #5e5c57;
+$color-border: rgba(28, 27, 25, 0.12);
+$color-accent: #1e4d45;
+$color-accent-hover: #163a34;
+$color-accent-soft: rgba(30, 77, 69, 0.12);
+$color-bronze: #9a6b3a;
+$color-bronze-soft: rgba(154, 107, 58, 0.15);
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+
+$shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
+$shadow-md: 0 12px 40px rgba(28, 27, 25, 0.08);
+
+$space-xs: 0.5rem;
+$space-sm: 0.75rem;
+$space-md: 1rem;
+$space-lg: 1.5rem;
+$space-xl: 2rem;
+$space-2xl: 3rem;
+$space-3xl: 4.5rem;
+
+$max-width: 1180px;
+$header-min-height: 72px;
+
+$transition-fast: 160ms ease;
+$transition-med: 280ms ease;

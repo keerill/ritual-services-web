@@ -1,0 +1,124 @@
+@use "@/styles/tokens" as *;
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: $space-3xl $space-lg;
+}
+
+.header {
+  margin-bottom: $space-2xl;
+  max-width: min(100%, 48rem);
+}
+
+.title {
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  margin: 0 0 $space-md;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.06rem);
+  color: var(--color-text-muted);
+  line-height: 1.68;
+  hyphens: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: $space-2xl;
+  align-items: start;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  padding: $space-xl;
+  border-radius: $radius-md;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: $shadow-sm;
+}
+
+.h2 {
+  font-size: 1.2rem;
+  margin: 0 0 $space-lg;
+}
+
+.phoneBlock {
+  margin-bottom: $space-lg;
+}
+
+.phoneList {
+  margin: $space-xs 0 $space-xs;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.98rem;
+
+  li + li {
+    margin-top: $space-xs;
+  }
+
+  a {
+    color: var(--color-accent);
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.phoneHint {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.line {
+  margin: 0 0 $space-md;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.98rem;
+
+  a {
+    color: var(--color-accent);
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.muted {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin: $space-lg 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.formSection {
+  padding: $space-xl 0 0;
+
+  @media (min-width: 801px) {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,123 @@
+@use "@/styles/tokens" as *;
+
+.footer {
+  margin-top: auto;
+  padding: $space-3xl $space-lg $space-xl;
+  background: #141312;
+  color: #e8e4dc;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: $space-2xl;
+  max-width: var(--max-width);
+  margin: 0 auto;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand {
+  max-width: 22rem;
+}
+
+.name {
+  font-family: $font-heading;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  margin: 0 0 $space-md;
+  line-height: 1.25;
+  hyphens: auto;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: color-mix(in srgb, #e8e4dc 72%, #141312);
+  hyphens: auto;
+}
+
+.colTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 $space-md;
+  color: color-mix(in srgb, #e8e4dc 55%, #141312);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  a {
+    color: #e8e4dc;
+    font-size: 0.95rem;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.address {
+  margin: 0 0 $space-md;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, #e8e4dc 78%, #141312);
+}
+
+.phones {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  margin-bottom: $space-md;
+}
+
+.phone {
+  font-weight: 600;
+  color: #e8e4dc;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.phoneNote {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, #e8e4dc 55%, #141312);
+}
+
+.email {
+  display: block;
+  font-size: 0.92rem;
+  color: color-mix(in srgb, #e8e4dc 75%, #141312);
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.bottom {
+  max-width: var(--max-width);
+  margin: $space-2xl auto 0;
+  padding-top: $space-xl;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.legal {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, #e8e4dc 45%, #141312);
+}

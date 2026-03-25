@@ -1,0 +1,57 @@
+@use "@/styles/tokens" as *;
+
+.article {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: $space-3xl $space-lg;
+}
+
+.title {
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  margin: 0 0 $space-lg;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0 0 $space-2xl;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  color: var(--color-text-muted);
+  line-height: 1.68;
+  hyphens: auto;
+}
+
+.h2 {
+  font-size: 1.35rem;
+  margin: $space-2xl 0 $space-md;
+}
+
+.list {
+  margin: 0 0 $space-xl;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+
+  a {
+    color: var(--color-accent);
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  li + li {
+    margin-top: $space-sm;
+  }
+}
+
+.p {
+  margin: 0 0 $space-lg;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

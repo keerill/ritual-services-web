@@ -1,0 +1,136 @@
+@use "@/styles/tokens" as *;
+
+.section {
+  padding: $space-3xl $space-lg;
+  background: var(--color-bg);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.head {
+  max-width: min(100%, 52rem);
+  margin-bottom: $space-2xl;
+}
+
+.title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin: 0 0 $space-md;
+  line-height: 1.2;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(1rem, 1.2vw, 1.06rem);
+  color: var(--color-text-muted);
+  line-height: 1.68;
+  hyphens: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-lg;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    margin: 0 auto;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: $space-xl;
+  border-radius: $radius-lg;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: $shadow-sm;
+
+  &[data-highlight="true"] {
+    border-color: rgba(30, 77, 69, 0.35);
+    box-shadow: $shadow-md;
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-elevated) 0%,
+      var(--color-surface) 100%
+    );
+  }
+}
+
+.badge {
+  position: absolute;
+  top: $space-md;
+  right: $space-md;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: $space-xs $space-sm;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.name {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  margin: 0 0 $space-xs;
+  line-height: 1.25;
+  padding-right: 5.5rem;
+
+  .card[data-highlight="false"] & {
+    padding-right: 0;
+  }
+}
+
+.tagline {
+  margin: 0 0 $space-md;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.price {
+  margin: 0 0 $space-lg;
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.features {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  flex: 1;
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+}
+
+.footer {
+  margin-top: $space-2xl;
+  display: flex;
+  justify-content: center;
+}
+
+.legal {
+  margin: $space-lg 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}

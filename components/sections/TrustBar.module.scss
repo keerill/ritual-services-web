@@ -1,0 +1,58 @@
+@use "@/styles/tokens" as *;
+
+.section {
+  padding: $space-xl $space-lg;
+  background: var(--color-accent);
+  color: #f2f0eb;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-md $space-lg;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: $space-md $space-lg;
+  border-radius: $radius-sm;
+  background: rgba(255, 255, 255, 0.06);
+  min-height: 100%;
+
+  @media (max-width: 800px) {
+    padding: $space-md $space-sm;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.value {
+  font-family: $font-heading;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.4;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

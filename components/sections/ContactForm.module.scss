@@ -1,0 +1,66 @@
+@use "@/styles/tokens" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  max-width: 32rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.input,
+.textarea {
+  font: inherit;
+  padding: $space-md $space-lg;
+  border-radius: $radius-sm;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+
+  &::placeholder {
+    color: color-mix(in srgb, var(--color-text-muted) 70%, transparent);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(30, 77, 69, 0.45);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.success {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-accent);
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}

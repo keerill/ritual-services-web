@@ -1,0 +1,60 @@
+@use "@/styles/tokens" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  min-height: 48px;
+  padding: 0 $space-lg;
+  font-family: $font-body;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast,
+    box-shadow $transition-fast,
+    transform $transition-fast;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn_primary {
+  background: var(--color-accent);
+  color: #f8f6f2;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+.btn_secondary {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-border);
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    border-color: rgba(30, 77, 69, 0.35);
+    background: var(--color-bg-elevated);
+  }
+}
+
+.btn_ghost {
+  background: transparent;
+  color: var(--color-text);
+
+  &:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+}

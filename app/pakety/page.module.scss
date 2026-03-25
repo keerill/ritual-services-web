@@ -1,0 +1,26 @@
+@use "@/styles/tokens" as *;
+
+.page {
+  padding-top: $space-xl;
+}
+
+.intro {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 $space-lg $space-xl;
+}
+
+.title {
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  margin: 0 0 $space-md;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  max-width: min(100%, 48rem);
+  font-size: clamp(1rem, 1.15vw, 1.06rem);
+  color: var(--color-text-muted);
+  line-height: 1.68;
+  hyphens: auto;
+}

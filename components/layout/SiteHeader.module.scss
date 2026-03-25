@@ -1,0 +1,192 @@
+@use "@/styles/tokens" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: var(--header-min-height);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md $space-lg;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: $space-sm $space-lg;
+  min-height: var(--header-min-height);
+  flex-wrap: nowrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  font-family: $font-heading;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: min(100%, 22rem);
+}
+
+.logoMark {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    var(--color-accent) 0%,
+    color-mix(in srgb, var(--color-bronze) 55%, var(--color-accent)) 100%
+  );
+  box-shadow: $shadow-sm;
+}
+
+.logoText {
+  font-size: clamp(0.78rem, 1.35vw, 1.05rem);
+  line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.nav {
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  display: block;
+  padding: $space-sm $space-sm;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: $radius-sm;
+  transition:
+    color $transition-fast,
+    background $transition-fast;
+
+  &[data-active="true"] {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.2;
+
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.phoneLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.phoneNumber {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ctaDesktop {
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: $radius-sm;
+
+  @media (max-width: 900px) {
+    display: flex;
+  }
+}
+
+.burgerBar {
+  display: block;
+  height: 2px;
+  width: 22px;
+  background: var(--color-text);
+  border-radius: 1px;
+}
+
+.mobileSheet {
+  display: none;
+  flex-direction: column;
+  gap: $space-lg;
+  padding: $space-lg;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+
+  &[data-open="true"] {
+    display: flex;
+  }
+
+  @media (min-width: 901px) {
+    display: none !important;
+  }
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  a {
+    display: block;
+    padding: $space-sm 0;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.mobileCall {
+  width: 100%;
+}
